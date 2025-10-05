@@ -1,0 +1,171 @@
+[gd_scene load_steps=20 format=3 uid="uid://dtaeif1jrmvse"]
+
+[ext_resource type="Texture2D" uid="uid://c2yqojuo5tdkm" path="res://snow_field_aerial_col_2k.png" id="1_jka67"]
+[ext_resource type="Texture2D" uid="uid://by5mcdk7mrgxo" path="res://snow_field_aerial_nor_gl_2k.png" id="2_i5arm"]
+[ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://addons/proto_controller/proto_controller.tscn" id="2_noarx"]
+[ext_resource type="PackedScene" uid="uid://c6x677jegqayn" path="res://perseverance_-_nasa_mars_landing_2021/scene.gltf" id="3_a0tk4"]
+[ext_resource type="Shader" uid="uid://d01nhgwnkcu8j" path="res://SpaceShader.gdshader" id="4_r3fl7"]
+[ext_resource type="Script" uid="uid://qfbcnpiylp5t" path="res://builder_manager.gd" id="6_i5arm"]
+[ext_resource type="PackedScene" uid="uid://c04wvln10v5og" path="res://models/solar_panel.fbx" id="7_wc5p8"]
+[ext_resource type="PackedScene" uid="uid://cesrop4f47lt" path="res://models/space_ship.glb" id="8_jsk3o"]
+
+[sub_resource type="Gradient" id="Gradient_wc5p8"]
+offsets = PackedFloat32Array(0.2, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_jsk3o"]
+noise_type = 2
+frequency = 0.03
+cellular_jitter = 3.0
+cellular_return_type = 0
+domain_warp_enabled = true
+domain_warp_type = 1
+domain_warp_amplitude = 50.0
+domain_warp_fractal_type = 2
+domain_warp_fractal_lacunarity = 1.5
+domain_warp_fractal_gain = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_4arys"]
+noise = SubResource("FastNoiseLite_jsk3o")
+color_ramp = SubResource("Gradient_wc5p8")
+seamless = true
+
+[sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_6iypd"]
+_shader_parameters = {
+&"bias_distance": 512.0,
+&"blend_sharpness": 0.5,
+&"depth_blur": 0.0,
+&"enable_macro_variation": true,
+&"enable_projection": true,
+&"flat_terrain_normals": false,
+&"macro_variation1": Color(1, 1, 1, 1),
+&"macro_variation2": Color(1, 1, 1, 1),
+&"macro_variation_slope": 0.333,
+&"mipmap_bias": 1.0,
+&"noise1_angle": 0.0,
+&"noise1_offset": Vector2(0.5, 0.5),
+&"noise1_scale": 0.04,
+&"noise2_scale": 0.076,
+&"noise_texture": SubResource("NoiseTexture2D_4arys"),
+&"projection_threshold": 0.8
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i5arm"]
+transparency = 4
+cull_mode = 2
+vertex_color_use_as_albedo = true
+backlight_enabled = true
+backlight = Color(0.5, 0.5, 0.5, 1)
+distance_fade_mode = 1
+distance_fade_min_distance = 128.0
+distance_fade_max_distance = 96.0
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_wc5p8"]
+generated_type = 1
+height_offset = 0.5
+material_override = SubResource("StandardMaterial3D_i5arm")
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 128.0
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_6iypd"]
+name = "ground037_alb_ht"
+albedo_texture = ExtResource("1_jka67")
+normal_texture = ExtResource("2_i5arm")
+normal_depth = 0.762
+ao_strength = 0.472
+roughness = -0.483
+uv_scale = 0.001
+
+[sub_resource type="Terrain3DAssets" id="Terrain3DAssets_tereu"]
+mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_wc5p8")])
+texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_6iypd")])
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jka67"]
+shader = ExtResource("4_r3fl7")
+shader_parameter/sky_color = Color(0.03, 0.05, 0.11, 1)
+shader_parameter/star_base_color = Color(0.8, 1, 0.3, 1)
+shader_parameter/star_hue_offset = 0.6
+shader_parameter/star_intensity = 0.08
+shader_parameter/star_brightness = 2.0
+shader_parameter/star_twinkle_speed = 0.8
+shader_parameter/star_twinkle_intensity = 0.2
+shader_parameter/layer_scale = 20.0
+shader_parameter/layer_scale_step = 10.0
+shader_parameter/layers_count = 3
+shader_parameter/sun_enabled = true
+shader_parameter/sun_direction = Vector3(0.5, 0.3, -0.8)
+shader_parameter/sun_color = Color(1, 0.95, 0.8, 1)
+shader_parameter/sun_size = 0.04
+shader_parameter/sun_corona_size = 0.08
+shader_parameter/sun_corona_intensity = 0.3
+shader_parameter/sun_intensity = 5.0
+shader_parameter/earth_enabled = true
+shader_parameter/earth_direction = Vector3(-0.3, 0.8, 0.5)
+shader_parameter/earth_color = Color(0.2, 0.5, 0.9, 1)
+shader_parameter/earth_cloud_color = Color(0.9, 0.95, 1, 1)
+shader_parameter/earth_land_color = Color(0.15, 0.4, 0.2, 1)
+shader_parameter/earth_size = 0.15
+shader_parameter/earth_glow_size = 0.03
+shader_parameter/earth_glow_intensity = 0.8
+shader_parameter/earth_rotation_speed = 0.02
+shader_parameter/earth_cloud_density = 0.5
+
+[sub_resource type="Sky" id="Sky_i5arm"]
+sky_material = SubResource("ShaderMaterial_jka67")
+
+[sub_resource type="Environment" id="Environment_wc5p8"]
+background_mode = 2
+sky = SubResource("Sky_i5arm")
+ambient_light_source = 3
+
+[node name="Main" type="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.9390943, -0.29821602, 0.1707899, 0, 0.4969739, 0.8677655, -0.3436597, 0.8149136, -0.46670532, 0, 18.7, -0.1)
+shadow_enabled = true
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.3, 0)
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(10, 0, 0, 0, 0.1, 0, 0, 0, 10, 73.50001, 0, 2.0000038)
+size = Vector3(20.7, 1, 30.2)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(10, 0, 0, 0, -4.371139e-08, -10, 0, 1, -4.371139e-07, 3, 3.2800002, -6.556709e-08)
+size = Vector3(1.6, 1, 0.7)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGCombiner3D/CSGBox3D2"]
+transform = Transform3D(0.3, 0, 0, 0, 10, 0, 0, 0, 0.5, 0, -0.37499866, 0.20799986)
+operation = 2
+radius = 1.0
+height = 0.275
+
+[node name="Terrain3D" type="Terrain3D" parent="."]
+material = SubResource("Terrain3DMaterial_6iypd")
+assets = SubResource("Terrain3DAssets_tereu")
+collision_mode = 3
+collision_mask = 3
+collision_priority = 10.6
+top_level = true
+metadata/_edit_lock_ = true
+
+[node name="ProtoController" parent="." instance=ExtResource("2_noarx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.6, -1.7, 3)
+can_sprint = true
+can_freefly = true
+jump_velocity = 10.0
+sprint_speed = 20.0
+
+[node name="space_ship" parent="." instance=ExtResource("8_jsk3o")]
+transform = Transform3D(3.4202015, 0, 9.396926, 0, 10, 0, -9.396926, 0, 3.4202015, -30, 0, -79)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_wc5p8")
+
+[node name="builderManager" type="Node3D" parent="."]
+script = ExtResource("6_i5arm")
+object_scenes = Array[PackedScene]([ExtResource("7_wc5p8"), ExtResource("3_a0tk4"), ExtResource("8_jsk3o")])
